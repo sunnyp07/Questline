@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GoblinMode.Controllers;
 
+[ApiController]
 [Route("api/quests")]
 public class QuestController(AppDbContext context) : Controller
 {
@@ -16,15 +17,15 @@ public class QuestController(AppDbContext context) : Controller
         return Ok(result);
     }
 
-    [HttpGet]
-    public async Task<IActionResult> GetQuests()
+    [HttpGet("get-quests")]
+    public async Task<ActionResult<List<Quest>>> GetQuests()
     {
         var result = await context.Quests.ToListAsync();
 
         return Ok(result);
     }
 
-    [HttpPost]
+    [HttpPost("create-test-user")]
     public async Task<IActionResult> CreateTestUser()
     {
         var user = new User()
@@ -39,7 +40,7 @@ public class QuestController(AppDbContext context) : Controller
         return Ok();
     }
 
-    [HttpPost]
+    [HttpPost("create-test-quest")]
     public async Task<IActionResult> CreateTestQuest()
     {
         var quest = new Quest()

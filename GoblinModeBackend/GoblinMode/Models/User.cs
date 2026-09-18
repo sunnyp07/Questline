@@ -1,0 +1,9 @@
+﻿namespace GoblinMode.Models;
+
+public class User
+{
+    public int Id { get; set; }
+    public required string Username { get; set; }
+    public int Level { get; set; } = 1;
+    public int TotalExperience { get; set; } = 0;
+}

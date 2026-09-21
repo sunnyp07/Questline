@@ -50,7 +50,6 @@ public class QuestController(AppDbContext context) : Controller
     [HttpPut("{Id}")]
     public async Task<IActionResult> UpdateQuest(int Id, Quest incomingQuest)
     {
-
         var result = await context.Quests.FindAsync(Id);
 
         if (result == null)

@@ -1,5 +1,4 @@
 ﻿using GoblinMode.Data;
-using GoblinMode.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,10 +15,7 @@ public class PlayerController(AppDbContext context) : Controller
             .Include(u => u.Quests)
             .FirstOrDefaultAsync();
 
-        if (user is null)
-        {
-            return NotFound();
-        }
+        if (user is null) return NotFound();
 
         return Ok(user);
     }

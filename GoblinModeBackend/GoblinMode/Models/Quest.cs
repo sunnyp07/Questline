@@ -10,4 +10,5 @@ public class Quest
     public QuestStatus Status { get; set; } = QuestStatus.Pending;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? CompletedAt { get; set; }
+    public User? User { get; set; }
 }

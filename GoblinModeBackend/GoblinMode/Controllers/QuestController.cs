@@ -9,14 +9,6 @@ namespace GoblinMode.Controllers;
 [Route("api/quests")]
 public class QuestController(AppDbContext context) : Controller
 {
-    [HttpGet("{Id}")]
-    public async Task<IActionResult> GetQuestById(int Id)
-    {
-        var result = await context.Quests.FindAsync(Id);
-
-        return Ok(result);
-    }
-
     [HttpGet("get-quests")]
     public async Task<ActionResult<List<Quest>>> GetQuests()
     {
@@ -25,31 +17,25 @@ public class QuestController(AppDbContext context) : Controller
         return Ok(result);
     }
 
-    [HttpPost("create-test-user")]
-    public async Task<IActionResult> CreateTestUser()
+    [HttpGet("{Id}")]
+    public async Task<IActionResult> GetQuestById(int Id)
     {
-        var user = new User()
-        {
-            Username = "TestUser",
-        };
+        var result = await context.Quests.FindAsync(Id);
 
-        await context.AddAsync(user);
-
-        await context.SaveChangesAsync();
-
-        return Ok();
+        return Ok(result);
     }
 
-    [HttpPost("create-test-quest")]
-    public async Task<IActionResult> CreateTestQuest()
+    [HttpPost("create-quest")]
+    public async Task<IActionResult> CreateQuest(Quest dto)
     {
+        var user = await context.Users.FirstOrDefaultAsync();
+
         var quest = new Quest()
-        { 
-            Id = 1,
-            UserId = 1,
-            Title = "Test Quest",
-            Description = "This is a test quest.",
-            ExperienceReward = 100,
+        {
+            UserId = user!.Id,
+            Title = dto.Title,
+            Description = dto.Description,
+            ExperienceReward = dto.ExperienceReward,
             Status = QuestStatus.Pending,
             CreatedAt = DateTime.UtcNow,
         };
@@ -77,6 +63,28 @@ public class QuestController(AppDbContext context) : Controller
         result.ExperienceReward = incomingQuest.ExperienceReward;
         result.Status = incomingQuest.Status;
         result.CompletedAt = incomingQuest.CompletedAt;
+
+        await context.SaveChangesAsync();
+
+        return Ok();
+    }
+
+    [HttpPost("complete-quest/{Id}")]
+    public async Task<IActionResult> CompleteQuest(int Id)
+    {
+        var quest = await context.Quests.Include(q => q.User).Where(q => q.Id == Id).FirstOrDefaultAsync();
+
+        if (quest == null)
+        {
+            return NotFound();
+        }
+
+        if (quest.Status == QuestStatus.Completed) return BadRequest("Quest is already completed.");
+
+        quest.Status = QuestStatus.Completed;
+        quest.CompletedAt = DateTime.UtcNow;
+
+        quest.User!.TotalExperience += quest.ExperienceReward;
 
         await context.SaveChangesAsync();
 

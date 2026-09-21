@@ -6,5 +6,5 @@ public class User
     public required string Username { get; set; }
     public int Level { get; set; } = 1;
     public int TotalExperience { get; set; } = 0;
-    public ICollection<Quest>? Quests { get; set; }
+    public ICollection<Quest> Quests { get; set; } = [];
 }

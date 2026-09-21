@@ -12,7 +12,7 @@ public class QuestController(AppDbContext context) : Controller
     [HttpGet("get-quests")]
     public async Task<ActionResult<List<Quest>>> GetQuests()
     {
-        var result = await context.Quests.ToListAsync();
+        var result = await context.Quests.Include(q => q.User).ToListAsync();
 
         return Ok(result);
     }
@@ -26,16 +26,16 @@ public class QuestController(AppDbContext context) : Controller
     }
 
     [HttpPost("create-quest")]
-    public async Task<IActionResult> CreateQuest(Quest dto)
+    public async Task<IActionResult> CreateQuest(Quest incomingQuest)
     {
         var user = await context.Users.FirstOrDefaultAsync();
 
         var quest = new Quest()
         {
             UserId = user!.Id,
-            Title = dto.Title,
-            Description = dto.Description,
-            ExperienceReward = dto.ExperienceReward,
+            Title = incomingQuest.Title,
+            Description = incomingQuest.Description,
+            ExperienceReward = incomingQuest.ExperienceReward,
             Status = QuestStatus.Pending,
             CreatedAt = DateTime.UtcNow,
         };

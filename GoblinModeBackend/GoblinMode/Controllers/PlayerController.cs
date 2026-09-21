@@ -10,10 +10,17 @@ namespace GoblinMode.Controllers;
 public class PlayerController(AppDbContext context) : Controller
 {
     [HttpGet]
-    public async Task<ActionResult<User>> GetPlayer()
+    public async Task<IActionResult> GetPlayer()
     {
-        var result = await context.Users.FirstOrDefaultAsync();
+        var user = await context.Users
+            .Include(u => u.Quests)
+            .FirstOrDefaultAsync();
 
-        return Ok(result);
+        if (user is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(user);
     }
 }

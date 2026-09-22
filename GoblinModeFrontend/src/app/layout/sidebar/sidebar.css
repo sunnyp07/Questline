@@ -1,0 +1,64 @@
+.sidebar {
+  width: 240px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px 16px;
+
+  background: #151816;
+  border-right: 1px solid #2a2f2b;
+
+  box-sizing: border-box;
+}
+
+.brand {
+  margin-bottom: 40px;
+  padding: 0 12px;
+}
+
+.brand h1 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  color: #8fd694;
+}
+
+.brand span {
+  display: block;
+
+  margin-top: 4px;
+
+  font-size: 12px;
+  color: #7f8a81;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navigation a {
+  padding: 12px 14px;
+
+  border-radius: 8px;
+
+  color: #aeb7b0;
+  text-decoration: none;
+
+  transition: 0.2s;
+}
+
+.navigation a:hover {
+  background: #202521;
+  color: #ffffff;
+}
+
+.navigation a.active {
+  background: #26382a;
+  color: #8fd694;
+}

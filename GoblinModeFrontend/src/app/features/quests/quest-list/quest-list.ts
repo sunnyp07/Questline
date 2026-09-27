@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { QuestStore } from '../data-access/quest-store';
 import { QuestStatus } from '../models/quest-status';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-quest-list',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './quest-list.html',
   styleUrl: './quest-list.css',
 })

@@ -22,27 +22,45 @@
         {{ quest.experienceReward }} XP
       </span>
 
-      @if (quest.status === QuestStatus.Pending) {
-        <button (click)="completeQuest(quest.id)">
-          Complete Quest
-        </button>
-      } @else {
-        <span class="completed">
-          Completed
-        </span>
-      }
+      <div class="quest-actions">
 
-      <a
-        class="edit-button"
-        [routerLink]="['/quests', quest.id, 'edit']">
-        Edit
-      </a>
+        <div class="primary-actions">
+          @if (quest.status === QuestStatus.Pending) {
+            <button
+              class="complete-button"
+              (click)="completeQuest(quest.id)">
+              Complete Quest
+            </button>
+          } @else {
+            <span class="completed">
+              Completed
+            </span>
+          }
+        </div>
 
-      <button
-        class="delete-button"
-        (click)="deleteQuest(quest.id)">
-        Delete
-    </button>
+        <div class="secondary-actions">
+
+          @if (quest.status === QuestStatus.Pending) {
+            <a
+              class="edit-button"
+              [routerLink]="['/quests', quest.id, 'edit']">
+              Edit
+            </a>
+          } @else {
+            <span class="edit-button disabled">
+              Edit
+            </span>
+          }
+
+          <button
+            class="delete-button"
+            (click)="deleteQuest(quest.id)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
 
     </div>
 

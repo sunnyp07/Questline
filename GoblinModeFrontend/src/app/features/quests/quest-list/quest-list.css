@@ -65,7 +65,10 @@
 .quest-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-top: 8px;
 }
 
 .delete-button {
@@ -75,4 +78,35 @@
 
 .delete-button:hover {
   background: #663030 !important;
+}
+
+.edit-button {
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  background: #292d2a;
+  color: #d4dad5;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  background: #363b37;
+}
+
+.primary-actions,
+.secondary-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-button.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
 }

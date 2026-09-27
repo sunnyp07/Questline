@@ -32,6 +32,12 @@
         </span>
       }
 
+      <a
+        class="edit-button"
+        [routerLink]="['/quests', quest.id, 'edit']">
+        Edit
+      </a>
+
       <button
         class="delete-button"
         (click)="deleteQuest(quest.id)">

@@ -1,4 +1,5 @@
 ﻿using GoblinMode.Data;
+using GoblinMode.DTOs.Quests;
 using GoblinMode.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -17,16 +18,31 @@ public class QuestController(AppDbContext context) : Controller
         return Ok(result);
     }
 
-    [HttpGet("{Id}")]
-    public async Task<IActionResult> GetQuestById(int Id)
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetQuest(int id)
     {
-        var result = await context.Quests.FindAsync(Id);
+        var quest = await context.Quests.FindAsync(id);
 
-        return Ok(result);
+        if (quest == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(new
+        {
+            quest.Id,
+            quest.UserId,
+            quest.Title,
+            quest.Description,
+            quest.ExperienceReward,
+            quest.Status,
+            quest.CreatedAt,
+            quest.CompletedAt
+        });
     }
 
     [HttpPost("create-quest")]
-    public async Task<IActionResult> CreateQuest(Quest incomingQuest)
+    public async Task<IActionResult> CreateQuest(CreateQuestRequest incomingQuest)
     {
         var user = await context.Users.FirstOrDefaultAsync();
 
@@ -50,13 +66,18 @@ public class QuestController(AppDbContext context) : Controller
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateQuest(
         int id,
-        Quest incomingQuest)
+        UpdateQuestRequest incomingQuest)
     {
         var quest = await context.Quests.FindAsync(id);
 
         if (quest == null)
         {
             return NotFound();
+        }
+
+        if (quest.Status == QuestStatus.Completed)
+        {
+            return BadRequest("Completed quests cannot be edited.");
         }
 
         quest.Title = incomingQuest.Title;

@@ -1,0 +1,93 @@
+.edit-quest-page {
+  max-width: 700px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #8d978f;
+}
+
+.quest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  padding: 28px;
+
+  background: #171a18;
+  border: 1px solid #2a2f2b;
+  border-radius: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+
+  background: #101311;
+  color: white;
+
+  border: 1px solid #343a35;
+  border-radius: 8px;
+
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #78b87d;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-button {
+  background: #78b87d;
+  color: #101311;
+}
+
+.cancel-button {
+  background: #292d2a;
+  color: #d4dad5;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.validation-error,
+.api-error {
+  color: #e57373;
+  font-size: 14px;
+}

@@ -1,1 +1,96 @@
-<p>edit-quest works!</p>
+<div class="edit-quest-page">
+
+  <div class="page-header">
+    <h1>Edit Quest</h1>
+    <p>Update your quest.</p>
+  </div>
+
+  <form
+    class="quest-form"
+    [formGroup]="form"
+    (ngSubmit)="submit()">
+
+    <div class="form-group">
+
+      <label for="title">
+        Quest Title
+      </label>
+
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+      />
+
+      @if (
+        form.controls.title.touched &&
+        form.controls.title.hasError('required')
+      ) {
+        <span class="validation-error">
+          Quest title is required.
+        </span>
+      }
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="description">
+        Description
+      </label>
+
+      <textarea
+        id="description"
+        rows="5"
+        formControlName="description">
+      </textarea>
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="experienceReward">
+        XP Reward
+      </label>
+
+      <input
+        id="experienceReward"
+        type="number"
+        formControlName="experienceReward"
+      />
+
+    </div>
+
+    @if (questStore.error()) {
+      <p class="api-error">
+        {{ questStore.error() }}
+      </p>
+    }
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancel()">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="save-button"
+        [disabled]="form.invalid || questStore.loading()">
+
+        @if (questStore.loading()) {
+          Saving...
+        } @else {
+          Save Changes
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

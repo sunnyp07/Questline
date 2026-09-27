@@ -1,9 +1,10 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal, computed } from '@angular/core';
 import { QuestApi } from './quest-api';
 import { Quest } from '../models/quest';
 import { CreateQuestRequest } from '../models/create-quest-request';
 import { catchError, finalize, tap, throwError } from 'rxjs';
 import { UpdateQuestRequest } from '../models/update-quest-request';
+import { QuestStatus } from '../models/quest-status';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,26 @@ export class QuestStore {
     readonly quests = this._quests.asReadonly();
     readonly loading = this._loading.asReadonly();
     readonly error = this._error.asReadonly();
+
+    readonly activeQuests = computed(() =>
+        this._quests().filter(
+            quest => quest.status === QuestStatus.Pending
+        )
+    );
+
+    readonly completedQuests = computed(() =>
+        this._quests().filter(
+            quest => quest.status === QuestStatus.Complete
+        )
+    );
+
+    readonly activeQuestCount = computed(() =>
+        this.activeQuests().length
+    );
+
+    readonly completedQuestCount = computed(() =>
+        this.completedQuests().length
+    );
 
     loadQuests() {
         this._loading.set(true);

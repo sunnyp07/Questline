@@ -1,1 +1,103 @@
-<p>player-profile works!</p>
+<div class="profile-page">
+
+  @if (playerStore.loading()) {
+
+    <p>Loading player...</p>
+
+  } @else if (playerStore.error()) {
+
+    <p class="error">
+      {{ playerStore.error() }}
+    </p>
+
+  } @else if (playerStore.player(); as player) {
+
+    <section class="player-header">
+
+      <div class="avatar">
+        G
+      </div>
+
+      <div>
+        <h1>{{ player.username }}</h1>
+
+        <span>
+          Level {{ player.level }}
+        </span>
+      </div>
+
+    </section>
+
+
+    <section class="xp-section">
+
+      <div class="xp-header">
+
+        <span>Experience</span>
+
+        <span>
+          {{ player.totalExperience }} XP
+        </span>
+
+      </div>
+
+      <div class="xp-bar">
+        <div
+          class="xp-progress"
+          [style.width.%]="50">
+        </div>
+      </div>
+
+    </section>
+
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <span class="stat-label">
+          Level
+        </span>
+
+        <strong>
+          {{ player.level }}
+        </strong>
+      </div>
+
+
+      <div class="stat-card">
+        <span class="stat-label">
+          Total XP
+        </span>
+
+        <strong>
+          {{ player.totalExperience }}
+        </strong>
+      </div>
+
+
+      <div class="stat-card">
+        <span class="stat-label">
+          Active Quests
+        </span>
+
+        <strong>
+          {{ questStore.activeQuestCount() }}
+        </strong>
+      </div>
+
+
+      <div class="stat-card">
+        <span class="stat-label">
+          Completed Quests
+        </span>
+
+        <strong>
+          {{ questStore.completedQuestCount() }}
+        </strong>
+      </div>
+
+    </section>
+
+  }
+
+</div>

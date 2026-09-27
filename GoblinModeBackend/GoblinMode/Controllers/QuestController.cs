@@ -47,25 +47,35 @@ public class QuestController(AppDbContext context) : Controller
         return Ok();
     }
 
-    [HttpPut("{Id}")]
-    public async Task<IActionResult> UpdateQuest(int Id, Quest incomingQuest)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateQuest(
+        int id,
+        Quest incomingQuest)
     {
-        var result = await context.Quests.FindAsync(Id);
+        var quest = await context.Quests.FindAsync(id);
 
-        if (result == null)
+        if (quest == null)
         {
             return NotFound();
         }
 
-        result.Title = incomingQuest.Title;
-        result.Description = incomingQuest.Description;
-        result.ExperienceReward = incomingQuest.ExperienceReward;
-        result.Status = incomingQuest.Status;
-        result.CompletedAt = incomingQuest.CompletedAt;
+        quest.Title = incomingQuest.Title;
+        quest.Description = incomingQuest.Description;
+        quest.ExperienceReward = incomingQuest.ExperienceReward;
 
         await context.SaveChangesAsync();
 
-        return Ok();
+        return Ok(new
+        {
+            quest.Id,
+            quest.UserId,
+            quest.Title,
+            quest.Description,
+            quest.ExperienceReward,
+            quest.Status,
+            quest.CreatedAt,
+            quest.CompletedAt
+        });
     }
 
     [HttpPost("complete-quest/{Id}")]
@@ -87,7 +97,17 @@ public class QuestController(AppDbContext context) : Controller
 
         await context.SaveChangesAsync();
 
-        return Ok();
+        return Ok(new
+        {
+            quest.Id,
+            quest.UserId,
+            quest.Title,
+            quest.Description,
+            quest.ExperienceReward,
+            quest.Status,
+            quest.CreatedAt,
+            quest.CompletedAt
+        });
     }
 
     [HttpDelete("{Id}")]

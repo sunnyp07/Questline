@@ -1,1 +1,46 @@
-<p>quest-list works!</p>
+<h1>Quests</h1>
+
+@if (questStore.loading()) {
+  <p>Loading quests...</p>
+}
+
+@if (questStore.error()) {
+  <p>{{ questStore.error() }}</p>
+}
+
+@if (!questStore.loading()) {
+  @for (quest of questStore.quests(); track quest.id) {
+    <div class="quest-card">
+
+      <h2>{{ quest.title }}</h2>
+
+      @if (quest.description) {
+        <p>{{ quest.description }}</p>
+      }
+
+      <span>
+        {{ quest.experienceReward }} XP
+      </span>
+
+      @if (quest.status === QuestStatus.Pending) {
+        <button (click)="completeQuest(quest.id)">
+          Complete Quest
+        </button>
+      } @else {
+        <span class="completed">
+          Completed
+        </span>
+      }
+
+      <button
+        class="delete-button"
+        (click)="deleteQuest(quest.id)">
+        Delete
+    </button>
+
+    </div>
+
+  } @empty {
+    <p>No quests yet.</p>
+  }
+}

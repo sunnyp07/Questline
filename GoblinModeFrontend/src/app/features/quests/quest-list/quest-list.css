@@ -1,0 +1,78 @@
+.quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 20px;
+  margin-bottom: 16px;
+
+  background: #171a18;
+  border: 1px solid #2a2f2b;
+  border-radius: 12px;
+}
+
+.quest-card h2 {
+  margin: 0;
+
+  font-size: 20px;
+  color: #f2f4f2;
+}
+
+.quest-card p {
+  margin: 0;
+
+  color: #a4ada6;
+}
+
+.quest-card > span {
+  color: #8fd694;
+  font-weight: 600;
+}
+
+.quest-card button {
+  align-self: flex-start;
+
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #78b87d;
+  color: #101311;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.quest-card button:hover {
+  background: #8fd694;
+}
+
+.quest-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.completed {
+  color: #7f8a81 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quest-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.delete-button {
+  background: #522727 !important;
+  color: #f2b8b8 !important;
+}
+
+.delete-button:hover {
+  background: #663030 !important;
+}

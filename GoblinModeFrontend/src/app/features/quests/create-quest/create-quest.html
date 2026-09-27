@@ -1,1 +1,97 @@
-<p>create-quest works!</p>
+<div class="create-quest-page">
+
+  <div class="page-header">
+    <h1>Create Quest</h1>
+    <p>Create a new objective and earn XP when you complete it.</p>
+  </div>
+
+  <form
+    class="quest-form"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+
+    <div class="form-group">
+
+      <label for="title">
+        Quest Title
+      </label>
+
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Go to the gym"
+      />
+
+      @if (
+        form.controls.title.touched &&
+        form.controls.title.hasError('required')
+      ) {
+        <span class="validation-error">
+          Quest title is required.
+        </span>
+      }
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="description">
+        Description
+      </label>
+
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="5"
+        placeholder="Complete push day..."
+      ></textarea>
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="experienceReward">
+        XP Reward
+      </label>
+
+      <input
+        id="experienceReward"
+        type="number"
+        formControlName="experienceReward"
+      />
+
+      @if (
+        form.controls.experienceReward.touched &&
+        form.controls.experienceReward.invalid
+      ) {
+        <span class="validation-error">
+          XP must be greater than 0.
+        </span>
+      }
+
+    </div>
+
+    @if (questStore.error()) {
+      <div class="api-error">
+        {{ questStore.error() }}
+      </div>
+    }
+
+    <button
+      type="submit"
+      [disabled]="form.invalid || questStore.loading()"
+    >
+
+      @if (questStore.loading()) {
+        Creating Quest...
+      } @else {
+        Create Quest
+      }
+
+    </button>
+
+  </form>
+
+</div>

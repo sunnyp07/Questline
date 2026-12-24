@@ -1,10 +1,14 @@
 using GoblinMode.Data;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using GoblinMode.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+
+builder.Services.AddApplicationServices();
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddCors(options =>

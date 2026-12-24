@@ -1,6 +1,7 @@
 ﻿using GoblinMode.Data;
 using GoblinMode.DTOs.Quests;
 using GoblinMode.Models;
+using GoblinMode.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,7 +9,7 @@ namespace GoblinMode.Controllers;
 
 [ApiController]
 [Route("api/quests")]
-public class QuestController(AppDbContext context) : Controller
+public class QuestController(AppDbContext context, QuestService questService) : Controller
 {
     [HttpGet("get-quests")]
     public async Task<ActionResult<List<Quest>>> GetQuests()
@@ -60,7 +61,7 @@ public class QuestController(AppDbContext context) : Controller
 
         await context.SaveChangesAsync();
 
-        return Ok();
+        return Ok(quest);
     }
 
     [HttpPut("{id}")]
@@ -99,36 +100,17 @@ public class QuestController(AppDbContext context) : Controller
         });
     }
 
-    [HttpPost("complete-quest/{Id}")]
-    public async Task<IActionResult> CompleteQuest(int Id)
+    [HttpPost("complete-quest/{id}")]
+    public async Task<IActionResult> CompleteQuest(int id)
     {
-        var quest = await context.Quests.Include(q => q.User).Where(q => q.Id == Id).FirstOrDefaultAsync();
+        var result = await questService.CompleteQuestAsync(id);
 
-        if (quest == null)
+        return result.Outcome switch
         {
-            return NotFound();
-        }
-
-        if (quest.Status == QuestStatus.Completed) return BadRequest("Quest is already completed.");
-
-        quest.Status = QuestStatus.Completed;
-        quest.CompletedAt = DateTime.UtcNow;
-
-        quest.User!.TotalExperience += quest.ExperienceReward;
-
-        await context.SaveChangesAsync();
-
-        return Ok(new
-        {
-            quest.Id,
-            quest.UserId,
-            quest.Title,
-            quest.Description,
-            quest.ExperienceReward,
-            quest.Status,
-            quest.CreatedAt,
-            quest.CompletedAt
-        });
+            CompleteQuestOutcome.NotFound => NotFound(),
+            CompleteQuestOutcome.AlreadyCompleted => BadRequest("Quest is already completed."),
+            _ => Ok(result.Quest)
+        };
     }
 
     [HttpDelete("{Id}")]

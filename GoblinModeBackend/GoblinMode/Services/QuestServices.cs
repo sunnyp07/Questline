@@ -10,11 +10,11 @@ public record CompleteQuestResult(CompleteQuestOutcome Outcome, Quest? Quest = n
 
 public class QuestService(AppDbContext context)
 {
-    public async Task<CompleteQuestResult> CompleteQuestAsync(int questId)
+    public async Task<CompleteQuestResult> CompleteQuestAsync(int questId, int userId)
     {
         var quest = await context.Quests
             .Include(q => q.User)
-            .FirstOrDefaultAsync(q => q.Id == questId);
+            .FirstOrDefaultAsync(q => q.Id == questId && q.UserId == userId);
 
         if (quest is null)
             return new(CompleteQuestOutcome.NotFound);

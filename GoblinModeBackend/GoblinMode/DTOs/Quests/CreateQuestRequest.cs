@@ -2,7 +2,7 @@
 
 public class CreateQuestRequest
 {
-    public int UserId { get; set; }
+    public int AspNetUserId { get; set; }
 
     public string Title { get; set; } = string.Empty;
 

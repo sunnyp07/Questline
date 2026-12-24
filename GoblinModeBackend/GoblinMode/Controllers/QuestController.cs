@@ -17,9 +17,9 @@ public class QuestController(AppDbContext context, QuestService questService) : 
     [HttpGet("get-quests")]
     public async Task<IActionResult> GetQuests()
     {
-        var userId = User.GetUserId();
+        var aspNetUserId = User.GetAspNetUserId();
 
-        return Ok(await context.Quests.Where(q => q.UserId == userId).ToListAsync());
+        return Ok(await context.Quests.Where(q => q.AspNetUserId == aspNetUserId).ToListAsync());
     }
 
     [HttpGet("{id}")]
@@ -35,7 +35,7 @@ public class QuestController(AppDbContext context, QuestService questService) : 
     {
         var quest = new Quest
         {
-            UserId = User.GetUserId(),
+            AspNetUserId = User.GetAspNetUserId(),
             Title = incomingQuest.Title,
             Description = incomingQuest.Description,
             ExperienceReward = incomingQuest.ExperienceReward
@@ -71,7 +71,7 @@ public class QuestController(AppDbContext context, QuestService questService) : 
     [HttpPost("complete-quest/{id}")]
     public async Task<IActionResult> CompleteQuest(int id)
     {
-        var result = await questService.CompleteQuestAsync(id, User.GetUserId());
+        var result = await questService.CompleteQuestAsync(id, User.GetAspNetUserId());
 
         return result.Outcome switch
         {
@@ -96,8 +96,8 @@ public class QuestController(AppDbContext context, QuestService questService) : 
 
     private Task<Quest?> FindMyQuestAsync(int id)
     {
-        var userId = User.GetUserId();
+        var aspNetUserId = User.GetAspNetUserId();
 
-        return context.Quests.FirstOrDefaultAsync(q => q.Id == id && q.UserId == userId);
+        return context.Quests.FirstOrDefaultAsync(q => q.Id == id && q.AspNetUserId == aspNetUserId);
     }
 }

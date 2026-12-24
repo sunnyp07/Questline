@@ -10,15 +10,15 @@ namespace GoblinMode.Controllers;
 [ApiController]
 [Route("api/auth")]
 public class AuthController(
-    UserManager<User> userManager,
-    SignInManager<User> signInManager) : ControllerBase
+    UserManager<AspNetUser> userManager,
+    SignInManager<AspNetUser> signInManager) : ControllerBase
 {
     public readonly string[] DefaultErrors = ["Wrong username or password."];
 
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request)
     {
-        var user = new User { UserName = request.Username };
+        var user = new AspNetUser { UserName = request.Username };
 
         var result = await userManager.CreateAsync(user, request.Password);
 
@@ -59,5 +59,5 @@ public class AuthController(
     [Authorize]
     [HttpGet("me")]
     public IActionResult Me() =>
-        Ok(new { Id = User.GetUserId(), Username = User.Identity!.Name });
+        Ok(new { Id = User.GetAspNetUserId(), Username = User.Identity!.Name });
 }

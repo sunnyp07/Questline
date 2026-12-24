@@ -10,11 +10,11 @@ public record CompleteQuestResult(CompleteQuestOutcome Outcome, Quest? Quest = n
 
 public class QuestService(AppDbContext context)
 {
-    public async Task<CompleteQuestResult> CompleteQuestAsync(int questId, int userId)
+    public async Task<CompleteQuestResult> CompleteQuestAsync(int questId, int aspNetUserId)
     {
         var quest = await context.Quests
-            .Include(q => q.User)
-            .FirstOrDefaultAsync(q => q.Id == questId && q.UserId == userId);
+            .Include(q => q.AspNetUser)
+            .FirstOrDefaultAsync(q => q.Id == questId && q.AspNetUserId == aspNetUserId);
 
         if (quest is null)
             return new(CompleteQuestOutcome.NotFound);
@@ -24,7 +24,7 @@ public class QuestService(AppDbContext context)
 
         quest.Status = QuestStatus.Completed;
         quest.CompletedAt = DateTime.UtcNow;
-        quest.User!.AddExperience(quest.ExperienceReward);
+        quest.AspNetUser!.AddExperience(quest.ExperienceReward);
 
         await context.SaveChangesAsync();
 

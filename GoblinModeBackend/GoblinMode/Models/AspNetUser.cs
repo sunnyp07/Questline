@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace GoblinMode.Models;
 
-public class User : IdentityUser<int>
+public class AspNetUser : IdentityUser<int>
 {
     public int Level { get; private set; } = 1;
     public int TotalExperience { get; private set; } = 0;

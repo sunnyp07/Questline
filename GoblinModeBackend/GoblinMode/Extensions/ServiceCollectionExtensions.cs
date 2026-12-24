@@ -17,7 +17,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddAppIdentity(this IServiceCollection services)
     {
         services
-            .AddIdentityCore<User>(options =>
+            .AddIdentityCore<AspNetUser>(options =>
             {
                 options.Password.RequiredLength = 8;
                 options.Password.RequireNonAlphanumeric = false;

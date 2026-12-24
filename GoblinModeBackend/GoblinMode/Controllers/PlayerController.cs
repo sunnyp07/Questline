@@ -15,18 +15,18 @@ public class PlayerController(AppDbContext context) : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetPlayer()
     {
-        var userId = User.GetUserId();
-        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId);
+        var aspNetUseruserId = User.GetAspNetUserId();
+        var aspNetUser = await context.Users.FirstOrDefaultAsync(u => u.Id == aspNetUseruserId);
 
-        if (user is null) return NotFound();
+        if (aspNetUser is null) return NotFound();
 
-        var progress = Leveling.FromTotal(user.TotalExperience);
+        var progress = Leveling.FromTotal(aspNetUser.TotalExperience);
 
         return Ok(new
         {
-            user.Id,
-            Username = user.UserName,
-            user.TotalExperience,
+            aspNetUser.Id,
+            Username = aspNetUser.UserName,
+            aspNetUser.TotalExperience,
             progress.Level,
             progress.CurrentXp,
             progress.XpNeeded,

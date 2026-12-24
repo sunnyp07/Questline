@@ -18,18 +18,18 @@ public class AuthController(
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request)
     {
-        var user = new AspNetUser { UserName = request.Username };
+        var aspNetUser = new AspNetUser { UserName = request.Username };
 
-        var result = await userManager.CreateAsync(user, request.Password);
+        var result = await userManager.CreateAsync(aspNetUser, request.Password);
 
         if (!result.Succeeded)
         {
             return BadRequest(new { errors = result.Errors.Select(e => e.Description) });
         }
 
-        await signInManager.SignInAsync(user, isPersistent: true);
+        await signInManager.SignInAsync(aspNetUser, isPersistent: true);
 
-        return Ok(new { user.Id, Username = user.UserName });
+        return Ok(new { aspNetUser.Id, Username = aspNetUser.UserName });
     }
 
     [HttpPost("login")]

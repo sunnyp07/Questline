@@ -15,8 +15,8 @@ public class PlayerController(AppDbContext context) : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetPlayer()
     {
-        var aspNetUseruserId = User.GetAspNetUserId();
-        var aspNetUser = await context.Users.FirstOrDefaultAsync(u => u.Id == aspNetUseruserId);
+        var aspNetUserId = User.GetAspNetUserId();
+        var aspNetUser = await context.Users.FirstOrDefaultAsync(u => u.Id == aspNetUserId);
 
         if (aspNetUser is null) return NotFound();
 

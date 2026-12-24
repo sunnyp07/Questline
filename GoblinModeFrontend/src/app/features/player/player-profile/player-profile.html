@@ -32,19 +32,21 @@
     <section class="xp-section">
 
       <div class="xp-header">
-
         <span>Experience</span>
 
         <span>
-          {{ player.totalExperience }} XP
+          @if (player.isMaxLevel) {
+            MAX LEVEL
+          } @else {
+            {{ player.currentXp }} / {{ player.xpNeeded }} XP
+          }
         </span>
-
       </div>
 
       <div class="xp-bar">
         <div
           class="xp-progress"
-          [style.width.%]="50">
+          [style.width.%]="player.isMaxLevel ? 100 : (player.currentXp / player.xpNeeded) * 100">
         </div>
       </div>
 

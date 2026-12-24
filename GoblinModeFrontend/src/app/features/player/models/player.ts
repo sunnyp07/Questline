@@ -3,4 +3,7 @@ export interface Player {
   username: string;
   level: number;
   totalExperience: number;
+  currentXp: number;
+  xpNeeded: number;
+  isMaxLevel: boolean;
 }

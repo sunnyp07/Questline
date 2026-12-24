@@ -1,18 +1,22 @@
 ﻿using GoblinMode.Data;
+using GoblinMode.Extensions;
 using GoblinMode.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GoblinMode.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/player")]
-public class PlayerController(AppDbContext context) : Controller
+public class PlayerController(AppDbContext context) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetPlayer()
     {
-        var user = await context.Users.FirstOrDefaultAsync();
+        var userId = User.GetUserId();
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId);
 
         if (user is null) return NotFound();
 
@@ -21,7 +25,7 @@ public class PlayerController(AppDbContext context) : Controller
         return Ok(new
         {
             user.Id,
-            user.Username,
+            Username = user.UserName,
             user.TotalExperience,
             progress.Level,
             progress.CurrentXp,

@@ -1,80 +1,58 @@
 ﻿using GoblinMode.Data;
 using GoblinMode.DTOs.Quests;
+using GoblinMode.Extensions;
 using GoblinMode.Models;
 using GoblinMode.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GoblinMode.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/quests")]
-public class QuestController(AppDbContext context, QuestService questService) : Controller
+public class QuestController(AppDbContext context, QuestService questService) : ControllerBase
 {
     [HttpGet("get-quests")]
-    public async Task<ActionResult<List<Quest>>> GetQuests()
+    public async Task<IActionResult> GetQuests()
     {
-        var result = await context.Quests.Include(q => q.User).ToListAsync();
+        var userId = User.GetUserId();
 
-        return Ok(result);
+        return Ok(await context.Quests.Where(q => q.UserId == userId).ToListAsync());
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetQuest(int id)
     {
-        var quest = await context.Quests.FindAsync(id);
+        var quest = await FindMyQuestAsync(id);
 
-        if (quest == null)
-        {
-            return NotFound();
-        }
-
-        return Ok(new
-        {
-            quest.Id,
-            quest.UserId,
-            quest.Title,
-            quest.Description,
-            quest.ExperienceReward,
-            quest.Status,
-            quest.CreatedAt,
-            quest.CompletedAt
-        });
+        return quest is null ? NotFound() : Ok(quest);
     }
 
     [HttpPost("create-quest")]
     public async Task<IActionResult> CreateQuest(CreateQuestRequest incomingQuest)
     {
-        var user = await context.Users.FirstOrDefaultAsync();
-
-        var quest = new Quest()
+        var quest = new Quest
         {
-            UserId = user!.Id,
+            UserId = User.GetUserId(),
             Title = incomingQuest.Title,
             Description = incomingQuest.Description,
-            ExperienceReward = incomingQuest.ExperienceReward,
-            Status = QuestStatus.Pending,
-            CreatedAt = DateTime.UtcNow,
+            ExperienceReward = incomingQuest.ExperienceReward
         };
 
-        await context.AddAsync(quest);
-
+        context.Quests.Add(quest);
         await context.SaveChangesAsync();
 
         return Ok(quest);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateQuest(
-        int id,
-        UpdateQuestRequest incomingQuest)
+    public async Task<IActionResult> UpdateQuest(int id, UpdateQuestRequest incomingQuest)
     {
-        var quest = await context.Quests.FindAsync(id);
+        var quest = await FindMyQuestAsync(id);
 
-        if (quest == null)
-        {
-            return NotFound();
-        }
+        if (quest is null) return NotFound();
 
         if (quest.Status == QuestStatus.Completed)
         {
@@ -87,23 +65,13 @@ public class QuestController(AppDbContext context, QuestService questService) : 
 
         await context.SaveChangesAsync();
 
-        return Ok(new
-        {
-            quest.Id,
-            quest.UserId,
-            quest.Title,
-            quest.Description,
-            quest.ExperienceReward,
-            quest.Status,
-            quest.CreatedAt,
-            quest.CompletedAt
-        });
+        return Ok(quest);
     }
 
     [HttpPost("complete-quest/{id}")]
     public async Task<IActionResult> CompleteQuest(int id)
     {
-        var result = await questService.CompleteQuestAsync(id);
+        var result = await questService.CompleteQuestAsync(id, User.GetUserId());
 
         return result.Outcome switch
         {
@@ -113,20 +81,23 @@ public class QuestController(AppDbContext context, QuestService questService) : 
         };
     }
 
-    [HttpDelete("{Id}")]
-    public async Task<IActionResult> DeleteQuest(int Id)
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteQuest(int id)
     {
-        var result = await context.Quests.FindAsync(Id);
+        var quest = await FindMyQuestAsync(id);
 
-        if (result == null)
-        {
-            return NotFound();
-        }
+        if (quest is null) return NotFound();
 
-        context.Quests.Remove(result);
-
+        context.Quests.Remove(quest);
         await context.SaveChangesAsync();
 
         return Ok();
+    }
+
+    private Task<Quest?> FindMyQuestAsync(int id)
+    {
+        var userId = User.GetUserId();
+
+        return context.Quests.FirstOrDefaultAsync(q => q.Id == id && q.UserId == userId);
     }
 }

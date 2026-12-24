@@ -9,6 +9,8 @@ builder.Services.AddControllers();
 
 builder.Services.AddApplicationServices();
 
+builder.Services.AddAppIdentity();
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddCors(options =>
@@ -37,6 +39,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCors("AngularApp");
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

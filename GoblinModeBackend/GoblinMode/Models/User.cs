@@ -1,13 +1,12 @@
 ﻿using GoblinMode.Services;
+using Microsoft.AspNetCore.Identity;
 
 namespace GoblinMode.Models;
 
-public class User
+public class User : IdentityUser<int>
 {
-    public int Id { get; set; }
-    public required string Username { get; set; }
-    public int Level { get; set; } = 1;
-    public int TotalExperience { get; set; } = 0;
+    public int Level { get; private set; } = 1;
+    public int TotalExperience { get; private set; } = 0;
     public ICollection<Quest> Quests { get; set; } = [];
     public void AddExperience(int amount)
     {

@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: goblin_mode
+      POSTGRES_PASSWORD: local-dev-only
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U postgres -d goblin_mode
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./GoblinModeBackend
+    environment:
+      ConnectionStrings__GoblinModeDb: Host=db;Database=goblin_mode;Username=postgres;Password=local-dev-only
+      ApplyMigrations: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./GoblinModeFrontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+volumes:
+  db-data:

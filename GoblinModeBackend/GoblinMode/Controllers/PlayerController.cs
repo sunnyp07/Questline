@@ -20,7 +20,7 @@ public class PlayerController(AppDbContext context) : ControllerBase
 
         if (aspNetUser is null) return NotFound();
 
-        var progress = Leveling.FromTotal(aspNetUser.TotalExperience);
+        var progress = LevelingService.FromTotal(aspNetUser.TotalExperience);
 
         return Ok(new
         {

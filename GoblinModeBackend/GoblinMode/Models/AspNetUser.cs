@@ -11,6 +11,6 @@ public class AspNetUser : IdentityUser<int>
     public void AddExperience(int amount)
     {
         TotalExperience += amount;
-        Level = Leveling.FromTotal(TotalExperience).Level;
+        Level = LevelingService.FromTotal(TotalExperience).Level;
     }
 }

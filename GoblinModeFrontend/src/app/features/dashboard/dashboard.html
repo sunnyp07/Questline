@@ -1,1 +1,107 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+
+  @if (playerStore.player(); as player) {
+    <header class="page-header">
+      <h1>Welcome back, {{ player.username }}</h1>
+
+      <a class="new-quest" routerLink="/create-quest">New Quest</a>
+    </header>
+
+    <section class="card level-card">
+      <div class="level-badge">
+        <span>Level</span>
+        <strong>{{ player.level }}</strong>
+      </div>
+
+      <div class="xp">
+        <div class="xp-labels">
+          @if (player.isMaxLevel) {
+            <span>Max level reached</span>
+          } @else {
+            <span>{{ player.currentXp }} / {{ player.xpNeeded }} XP</span>
+            <span class="muted">
+              {{ player.xpNeeded - player.currentXp }} XP to level {{ player.level + 1 }}
+            </span>
+          }
+        </div>
+
+        <div class="xp-bar">
+          <div
+            class="xp-progress"
+            [style.width.%]="player.isMaxLevel ? 100 : (player.currentXp / player.xpNeeded) * 100">
+          </div>
+        </div>
+
+        <p class="muted">
+          {{ player.totalExperience }} XP earned from
+          {{ questStore.completedQuestCount() }} completed
+          {{ questStore.completedQuestCount() === 1 ? 'quest' : 'quests' }}
+        </p>
+      </div>
+    </section>
+  }
+
+  @if (playerStore.error()) {
+    <p class="error">{{ playerStore.error() }}</p>
+  }
+
+  @if (questStore.error()) {
+    <p class="error">{{ questStore.error() }}</p>
+  }
+
+  @if (isFirstLoad()) {
+    <p class="muted">Loading quests...</p>
+  } @else {
+    <div class="columns">
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Active quests ({{ questStore.activeQuestCount() }})</h2>
+          <a routerLink="/quests">View all</a>
+        </div>
+
+        @for (quest of activeQuests(); track quest.id) {
+          <div class="quest">
+            <div class="quest-text">
+              <span class="quest-title">{{ quest.title }}</span>
+              <span class="xp-reward">{{ quest.experienceReward }} XP</span>
+            </div>
+
+            <button
+              type="button"
+              [disabled]="questStore.loading()"
+              [attr.aria-label]="'Complete ' + quest.title"
+              (click)="completeQuest(quest.id)">
+              Complete
+            </button>
+          </div>
+        } @empty {
+          <p class="muted">
+            No active quests. <a routerLink="/create-quest">Create one</a> to start earning XP.
+          </p>
+        }
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Recently completed</h2>
+        </div>
+
+        @for (quest of recentlyCompleted(); track quest.id) {
+          <div class="quest">
+            <div class="quest-text">
+              <span class="quest-title">{{ quest.title }}</span>
+              <span class="muted">{{ quest.completedAt | date: 'MMM d, h:mm a' }}</span>
+            </div>
+
+            <span class="xp-reward">+{{ quest.experienceReward }} XP</span>
+          </div>
+        } @empty {
+          <p class="muted">Quests you finish will show up here.</p>
+        }
+      </section>
+
+    </div>
+  }
+
+</div>

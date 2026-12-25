@@ -135,5 +135,4 @@ The tests cover the leveling math and the quest rules, including that completing
 
 ## Roadmap
 
-- Azure deployment
 - Generate quests with AI from inside the app

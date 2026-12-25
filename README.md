@@ -34,6 +34,7 @@ It also has an MCP server, so you can tell Claude "I just got back from the gym"
 | Database | PostgreSQL, Entity Framework Core |
 | AI integration | Model Context Protocol C# SDK |
 | Tests | MSTest |
+| DevOps | Docker Compose, GitHub Actions |
 
 ## How it works
 
@@ -50,12 +51,24 @@ The API and the MCP server share the same `QuestService`, so the rules are the s
 
 ### Design decisions
 
-- **Cookie login instead of tokens in `localStorage`.** The cookie is `HttpOnly`, so scripts on the page can't read it. In development, Angular's proxy keeps the app and API on one origin.
+- **Cookie login instead of tokens in `localStorage`.** The cookie is `HttpOnly`, so scripts on the page can't read it. A proxy keeps the app and API on one origin, using Angular's dev server in development and nginx in Docker.
 - **XP is the source of truth.** Total XP decides the level. Both change through a single method, `AddExperience`, so they can't drift apart.
 - **Quests are always looked up by quest ID and user ID.** Asking for someone else's quest returns a 404, the same as one that doesn't exist.
 - **The MCP server runs locally over stdio.** It isn't exposed to the network, and it acts as the one account set in its configuration.
 
 ## Running it locally
+
+### With Docker
+
+You only need [Docker](https://www.docker.com/products/docker-desktop/). From the project root:
+
+```powershell
+docker compose up --build
+```
+
+Open http://localhost:8080 and create an account.
+
+### Without Docker
 
 You need the .NET 10 SDK, Node.js, and PostgreSQL.
 
@@ -86,14 +99,14 @@ Open http://localhost:4200 and create an account.
 
 ### Connecting Claude
 
-Publish the MCP server:
+You need the .NET 10 SDK and the Claude desktop app. Publish the MCP server from the project root:
 
 ```powershell
 cd QuestlineBackend
 dotnet publish Questline.Mcp -c Release -o C:\QuestlineMcp
 ```
 
-Add it to `claude_desktop_config.json` in the Claude desktop app (Settings > Developer > Edit Config), then restart Claude:
+Add it to `claude_desktop_config.json`, using the account you created in the app:
 
 ```json
 {
@@ -101,12 +114,15 @@ Add it to `claude_desktop_config.json` in the Claude desktop app (Settings > Dev
     "questline": {
       "command": "C:\\QuestlineMcp\\Questline.Mcp.exe",
       "env": {
-        "QUESTLINE_USERNAME": "your-username"
+        "QUESTLINE_USERNAME": "your-username",
+        "ConnectionStrings__QuestlineDb": "Host=localhost;Port=5433;Database=questline;Username=postgres;Password=local-dev-only"
       }
     }
   }
 }
 ```
+
+Then fully quit and reopen Claude. This connects to the Docker database. If you're running without Docker, remove the `ConnectionStrings__QuestlineDb` line and the comma before it, and the server will use your user secrets instead.
 
 ## Tests
 
@@ -115,19 +131,9 @@ cd QuestlineBackend
 dotnet test Questline.Tests
 ```
 
-The tests cover the leveling math and the quest rules, including that completing a quest twice only awards XP once and that users can't complete each other's quests.
+The tests cover the leveling math and the quest rules, including that completing a quest twice only awards XP once and that users can't complete each other's quests. GitHub Actions runs them on every push to `main`.
 
 ## Roadmap
 
-- GitHub Actions to build and test every push
 - Azure deployment
-
-### With Docker
-
-```powershell
-docker compose up --build
-```
-
-Open http://localhost:8080 and create an account.
-
-### Without Docker
+- Generate quests with AI from inside the app

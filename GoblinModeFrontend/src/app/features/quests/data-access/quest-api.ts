@@ -10,8 +10,7 @@ import { UpdateQuestRequest } from '../models/update-quest-request';
 export class QuestApi {
   private readonly http = inject(HttpClient);
 
-  private readonly baseUrl =
-    'https://localhost:7262/api/quests';
+  private readonly baseUrl = '/api/quests';
 
   getQuests() {
     return this.http.get<Quest[]>(this.baseUrl + '/get-quests');

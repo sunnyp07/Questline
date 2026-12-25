@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="GoblinMode.Mcp/GoblinMode.Mcp.csproj" />
-  <Project Path="GoblinMode.Tests/GoblinMode.Tests.csproj" />
-  <Project Path="GoblinMode/GoblinMode.csproj" />
-</Solution>

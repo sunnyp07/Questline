@@ -1,29 +1,31 @@
+name: questline
+
 services:
   db:
     image: postgres:17
     ports:
       - "127.0.0.1:5433:5432"
     environment:
-      POSTGRES_DB: goblin_mode
+      POSTGRES_DB: questline
       POSTGRES_PASSWORD: local-dev-only
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: pg_isready -U postgres -d goblin_mode
+      test: pg_isready -U postgres -d questline
       interval: 3s
       retries: 20
 
   api:
-    build: ./GoblinModeBackend
+    build: ./QuestlineBackend
     environment:
-      ConnectionStrings__GoblinModeDb: Host=db;Database=goblin_mode;Username=postgres;Password=local-dev-only
+      ConnectionStrings__QuestlineDb: Host=db;Database=questline;Username=postgres;Password=local-dev-only
       ApplyMigrations: "true"
     depends_on:
       db:
         condition: service_healthy
 
   web:
-    build: ./GoblinModeFrontend
+    build: ./QuestlineFrontend
     ports:
       - "127.0.0.1:8080:80"
     depends_on:

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Questline.Mcp/Questline.Mcp.csproj" />
+  <Project Path="Questline.Tests/Questline.Tests.csproj" />
+  <Project Path="Questline/Questline.csproj" />
+</Solution>

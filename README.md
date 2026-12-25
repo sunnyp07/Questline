@@ -1,4 +1,4 @@
-# Goblin Mode
+# Questline
 
 A quest log for real life. Turn everyday tasks into quests, finish them to earn XP, and level up to 100.
 
@@ -62,8 +62,8 @@ You need the .NET 10 SDK, Node.js, and PostgreSQL.
 **1. Set up the database**
 
 ```powershell
-cd GoblinModeBackend/GoblinMode
-dotnet user-secrets set "ConnectionStrings:GoblinModeDb" "Host=localhost;Database=goblin_mode;Username=postgres;Password=YOUR_PASSWORD"
+cd QuestlineBackend/Questline
+dotnet user-secrets set "ConnectionStrings:QuestlineDb" "Host=localhost;Database=questline;Username=postgres;Password=YOUR_PASSWORD"
 dotnet tool install --global dotnet-ef
 dotnet ef database update
 ```
@@ -77,7 +77,7 @@ dotnet run --launch-profile https
 **3. Start the frontend** in a second terminal, from the project root
 
 ```powershell
-cd GoblinModeFrontend
+cd QuestlineFrontend
 npm install
 npm start
 ```
@@ -89,8 +89,8 @@ Open http://localhost:4200 and create an account.
 Publish the MCP server:
 
 ```powershell
-cd GoblinModeBackend
-dotnet publish GoblinMode.Mcp -c Release -o C:\GoblinMcp
+cd QuestlineBackend
+dotnet publish Questline.Mcp -c Release -o C:\QuestlineMcp
 ```
 
 Add it to `claude_desktop_config.json` in the Claude desktop app (Settings > Developer > Edit Config), then restart Claude:
@@ -98,10 +98,10 @@ Add it to `claude_desktop_config.json` in the Claude desktop app (Settings > Dev
 ```json
 {
   "mcpServers": {
-    "goblin-mode": {
-      "command": "C:\\GoblinMcp\\GoblinMode.Mcp.exe",
+    "questline": {
+      "command": "C:\\QuestlineMcp\\Questline.Mcp.exe",
       "env": {
-        "GOBLIN_USERNAME": "your-username"
+        "QUESTLINE_USERNAME": "your-username"
       }
     }
   }
@@ -111,8 +111,8 @@ Add it to `claude_desktop_config.json` in the Claude desktop app (Settings > Dev
 ## Tests
 
 ```powershell
-cd GoblinModeBackend
-dotnet test GoblinMode.Tests
+cd QuestlineBackend
+dotnet test Questline.Tests
 ```
 
 The tests cover the leveling math and the quest rules, including that completing a quest twice only awards XP once and that users can't complete each other's quests.

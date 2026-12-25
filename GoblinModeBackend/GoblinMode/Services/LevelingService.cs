@@ -2,7 +2,7 @@
 
 public record LevelProgress(int Level, int CurrentXp, int XpNeeded, bool IsMaxLevel);
 
-public static class Leveling
+public static class LevelingService
 {
     public const int MaxLevel = 100;
 

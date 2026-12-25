@@ -46,7 +46,6 @@ export class CreateQuest {
     const formValue = this.form.getRawValue();
 
     const request: CreateQuestRequest = {
-      userId: 1,
       title: formValue.title,
       description: formValue.description || null,
       experienceReward: formValue.experienceReward

@@ -1,6 +1,6 @@
 export interface Quest {
   id: number;
-  userId: number;
+  aspNetUserId: number;
   title: string;
   description: string | null;
   experienceReward: number;

@@ -1,11 +1,11 @@
 <div class="app-shell">
 
-  <app-sidebar />
+  @if (authStore.isSignedIn()) {
+    <app-sidebar />
+  }
 
   <main class="main-content">
-
     <router-outlet />
-
   </main>
 
 </div>

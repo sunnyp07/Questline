@@ -34,4 +34,10 @@
 
   </nav>
 
+  <div class="account">
+    <span>{{ authStore.user()?.username }}</span>
+
+    <button type="button" (click)="signOut()">Sign Out</button>
+  </div>
+
 </aside>

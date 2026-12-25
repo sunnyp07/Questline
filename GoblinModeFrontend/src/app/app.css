@@ -17,21 +17,3 @@ app-sidebar {
 
   overflow-y: auto;
 }
-
-.account {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  margin-top: auto;
-  padding: 12px;
-
-  color: #aeb7b0;
-}
-
-.account button {
-  border: none;
-  background: none;
-  color: #8fd694;
-  cursor: pointer;
-}

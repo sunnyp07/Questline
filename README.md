@@ -119,6 +119,15 @@ The tests cover the leveling math and the quest rules, including that completing
 
 ## Roadmap
 
-- Docker Compose for one-command setup
 - GitHub Actions to build and test every push
 - Azure deployment
+
+### With Docker
+
+```powershell
+docker compose up --build
+```
+
+Open http://localhost:8080 and create an account.
+
+### Without Docker

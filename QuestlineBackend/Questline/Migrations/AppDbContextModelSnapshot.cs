@@ -193,7 +193,7 @@ namespace Questline.Migrations
 
                     b.HasIndex("AspNetUserId");
 
-                    b.ToTable("Quests");
+                    b.ToTable("Quests", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>

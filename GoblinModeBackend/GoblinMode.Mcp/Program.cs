@@ -20,6 +20,8 @@ builder.Logging.AddConsole(options =>
 // Uses the same connection string secret as the API
 builder.Configuration.AddUserSecrets<AppDbContext>();
 
+builder.Configuration.AddEnvironmentVariables();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("GoblinModeDb")));
